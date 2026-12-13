@@ -18,6 +18,9 @@ from mongoengine import (
 from typing import List
 
 class Personalization(EmbeddedDocument):
+    # LibreChat may add preferences that the balance manager does not use.
+    meta = {"strict": False}
+
     id = ObjectIdField(db_field="_id", default=ObjectId)
     memories = BooleanField(default=True)
 
